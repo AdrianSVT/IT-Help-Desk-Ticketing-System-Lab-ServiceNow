@@ -2,7 +2,7 @@
 
 ## Overview
 
-In this home lab, I emulated a real-world IT help desk environment by working through common support tickets using the ServiceNow ticketing system. Each scenario walks through the full ticket lifecycle, from assignment and troubleshooting to documentation and resolution. The tickets covered in this lab include an account lockout, a password reset, and a no internet connection issue.
+In this home lab, I emulated a real-world IT help desk environment by working through common support tickets using the ServiceNow ticketing system. Each scenario walks through the full ticket lifecycle, from assignment and troubleshooting to documentation and resolution. The tickets covered in this lab include an account lockout, a password reset, and a internet connection issue.
 
 ---
 
@@ -11,11 +11,18 @@ In this home lab, I emulated a real-world IT help desk environment by working th
 ### Scenario
 User "Abel Tutor" submitted a ticket stating that he was locked out of his account after multiple failed login attempts. I opened the ticket to review the information provided and assigned it to myself, as shown below.
 
+<img width="1256" height="864" alt="abel tutor ticket open" src="https://github.com/user-attachments/assets/64307b20-b8d1-4fca-b6f9-a8c9f13afb57" />
+
 ### Troubleshooting
 
-I navigated to **Active Directory Users and Computers**, expanded `mydomain.com`, then `_USERS`. I right-clicked the `_USERS` OU and selected **Find**, which allowed me to search for the user by name.
+I navigated to **Active Directory Users and Computers**, expanded `mydomain.com`, then `_USERS`. I right-clicked the `_USERS` OU and selected **Find** from the dropdown menu, which allowed me to search for the user by name.
+
+<img width="268" height="266" alt="Abel tutor search" src="https://github.com/user-attachments/assets/7d5c9ce6-ca8a-4ebf-bc5d-886e28459e91" />
 
 Once I located "Abel Tutor", I right-clicked his name and selected **Properties** from the dropdown menu. I then navigated to the **Account** tab, where I could confirm that his account was locked. I checked the box labeled **Unlock Account** and clicked **Apply**.
+
+<img width="212" height="158" alt="unlocking account" src="https://github.com/user-attachments/assets/fde90d38-eee9-4e97-ba28-f65fc1e48f25" />
+
 
 ### Resolution
 
