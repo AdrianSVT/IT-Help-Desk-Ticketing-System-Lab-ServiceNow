@@ -2,33 +2,42 @@
 
 ## Overview
 
-In this home lab, I emulated a real-world IT help desk environment by working through common support tickets using the ServiceNow ticketing system. Each scenario walks through the full ticket lifecycle, from assignment and troubleshooting to documentation and resolution. The tickets covered in this lab include an account lockout, a password reset, and a internet connection issue.
+In this home lab, I will be emulating a ticketing system and troubleshooting some common IT tickets using the ServiceNow ticketing system. Each scenario walks through the full ticket lifecycle, from receiving and assigning the ticket, to troubleshooting the issue, documenting the process, and resolving the ticket.
 
 ---
 
 ## Ticket 1: Account Lockout
 
 ### Scenario
-User "Abel Tutor" submitted a ticket stating that he was locked out of his account after multiple failed login attempts. I opened the ticket to review the information provided and assigned it to myself, as shown below.
+In this scenario, I received a ticket from user "Abel Tutor" stating that he was locked out of his account after multiple failed login attempts. The first thing I did was open the ticket to review the information provided and assign it to myself before beginning any troubleshooting.
 
 <img width="1256" height="864" alt="abel tutor ticket open" src="https://github.com/user-attachments/assets/64307b20-b8d1-4fca-b6f9-a8c9f13afb57" />
 
 ### Troubleshooting
 
-I navigated to **Active Directory Users and Computers**, expanded `mydomain.com`, then `_USERS`. I right-clicked the `_USERS` OU and selected **Find** from the dropdown menu, which allowed me to search for the user by name.
+With the ticket assigned, I navigated to "Active Directory Users and Computers" to locate the user. I expanded `mydomain.com` and then `_USERS`, right-clicked the `_USERS` OU, and selected `Find`. This brought up a search window where I was able to search for the user by name.
 
 <img width="268" height="266" alt="Abel tutor search" src="https://github.com/user-attachments/assets/7d5c9ce6-ca8a-4ebf-bc5d-886e28459e91" />
 
-Once I located "Abel Tutor", I right-clicked his name and selected **Properties** from the dropdown menu. I then navigated to the **Account** tab, where I could confirm that his account was locked. I checked the box labeled **Unlock Account** and clicked **Apply**.
+Once I found "Abel Tutor", I right-clicked his name and selected **Properties** from the dropdown menu. I then navigated to the **Account** tab. From here I could see that his account was indeed locked. To resolve this, I checked the box labeled **Unlock Account** and clicked **Apply** to confirm the change.
 
 <img width="212" height="158" alt="unlocking account" src="https://github.com/user-attachments/assets/fde90d38-eee9-4e97-ba28-f65fc1e48f25" />
 
-
 ### Resolution
 
-I navigated back to ServiceNow and documented my process under the **Work Notes** section of the ticket. I then contacted the user and asked him to attempt logging in again. The login was successful and he was able to access his account.
+Before reaching out to the user, I navigated back to ServiceNow and documented the steps I took to unlock the account under the **Work Notes** section of the ticket. This is an important step as it keeps a clear record of what was done and when. I then contacted the user and asked him to attempt logging in again. The login was successful and he was able to access his account without any further issues.
 
-To close out the ticket, I navigated to the **Resolution Information** tab, populated the required fields, and clicked **Resolve**. The ticket is now marked as resolved.
+<img width="852" height="74" alt="documenting work notes" src="https://github.com/user-attachments/assets/9fbc5a1a-601a-4130-a4db-74dc857b9785" />
+
+With the issue confirmed as resolved, I navigated to the **Resolution Information** tab in the ticket, populated the required fields appropriately, and clicked **Resolve**.
+
+<img width="1276" height="221" alt="resolution info" src="https://github.com/user-attachments/assets/b440fc60-1e0e-4842-9e4b-5c501384ec72" />
+
+ The ticket is now marked as resolved.
+
+<img width="1864" height="50" alt="after resolved ticket" src="https://github.com/user-attachments/assets/e0e56cb6-c272-4e06-ba99-6f46476ffc72" />
+
+ 
 
 ---
 
