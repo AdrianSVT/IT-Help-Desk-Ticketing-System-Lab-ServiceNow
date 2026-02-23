@@ -44,55 +44,97 @@ With the issue confirmed as resolved, I navigated to the **Resolution Informatio
 ## Ticket 2: Password Reset
 
 ### Scenario
-User "Abel Tutor" submitted a ticket requesting a password reset because he forgot his credentials. I assigned the ticket to myself and began troubleshooting.
+In this scenario, user "Abel Tutor" submitted a ticket requesting a password reset because he had forgotten his credentials. As with the previous ticket, I assigned it to myself and began troubleshooting right away.
+
+<img width="1339" height="788" alt="sent in ticket " src="https://github.com/user-attachments/assets/3d22ef49-57c3-48da-bcfc-3b459b88d956" />
+
 
 ### Troubleshooting
 
-I navigated to **Active Directory Users and Computers**, expanded `mydomain.com`, then `_USERS`. I right-clicked the `_USERS` OU and selected **Find** to search for the user.
+I navigated to **Active Directory Users and Computers**, expanded `mydomain.com` then `_USERS`, right-clicked the `_USERS` OU, and selected **Find** to locate the user. Once I found **Abel Tutor**, I right-clicked his name and this time selected **Reset Password** from the dropdown menu rather than opening his properties.
 
-Once I located "Abel Tutor", I right-clicked his name and selected **Reset Password** from the dropdown menu. I entered a new temporary password and enabled the option requiring the user to change their password at next logon. I then clicked **OK**.
+<img width="267" height="266" alt="abel tutor search" src="https://github.com/user-attachments/assets/6e6716a7-df17-47cf-9da7-013c2828825d" />
+
+Once I found "Abel Tutor", I right-clicked his name and this time selected **Reset Password** from the dropdown menu rather than opening his properties. In the password reset window, I entered a new temporary password for the user. I also made sure to enable the option that requires the user to change their password at next logon. This is important because it ensures the user sets a password that only they know while still complying with the current password policy. Once everything was set, I clicked **OK** to apply the change
+
+<img width="273" height="305" alt="reset password drop down" src="https://github.com/user-attachments/assets/8b38a3da-e501-4e7e-8f41-4d478c788391" />
+
+<img width="203" height="143" alt="password reset USE this ONE" src="https://github.com/user-attachments/assets/56c48de4-05c7-467b-9780-53f093c1ecc4" />
 
 ### Resolution
 
-I followed up with the user, providing them with the temporary credentials and advising them to create a new password that complies with the current password policy. The user confirmed that they were able to log in and change their password successfully.
+I then followed up with the user directly, providing them with the temporary credentials and advising them to create a new password that they can remember but that also meets the current password policy requirements. The user confirmed that they were able to log in successfully and change their password without any issues.
 
-I documented my process in the **Work Notes** section of the ticket, filled out the resolution information, and closed the ticket.
+I documented the full process in the **Work Notes** section of the ticket and filled out the **Resolution Information** to close the ticket out properly.
+
+<img width="968" height="131" alt="worknotes" src="https://github.com/user-attachments/assets/3c5e1641-1523-41a8-a51a-a3dafb07c5ec" />
+<img width="1255" height="202" alt="resolutiion info" src="https://github.com/user-attachments/assets/073ce273-893f-46f9-8849-e9da062d606a" />
+
+ The ticket is now marked as resolved.
+
+<img width="1907" height="46" alt="closed ticket" src="https://github.com/user-attachments/assets/b99b4593-e86c-4a6f-b273-8742b0b940a0" />
+
 
 ---
 
 ## Ticket 3: No Internet Connection
 
 ### Scenario
-I received a ticket reporting connection issues with a workstation. I assigned the ticket to myself and, given the nature of the issue, traveled to the workstation in person. Upon arrival, I was able to confirm that the workstation had no connection to the network.
+In this scenario, I received a ticket reporting connection issues with a workstation. I assigned the ticket to myself and, given the nature of the issue, made the decision to travel to the workstation in person rather than attempting to troubleshoot remotely. Upon arrival, I was able to visually confirm that the workstation had no connection to the network.
+
+<img width="90" height="29" alt="no internet connection Icon" src="https://github.com/user-attachments/assets/37936a6b-6370-44fd-bf73-175216c5c885" />
 
 ### Troubleshooting
 
-I opened the command prompt and ran the following command to check the IP configuration:
+To begin diagnosing the issue, I opened the command prompt and ran the following command to check the current IP configuration:
 
 ```cmd
 ipconfig
 ```
+<img width="292" height="158" alt="ipconfig no gateway" src="https://github.com/user-attachments/assets/e9ee1cd6-f1db-4369-9be4-262796668673" />
 
-The output confirmed that no default gateway had been set. I then ran a second command to investigate further:
+
+The output immediately revealed that no default gateway had been set on the machine, which would explain the lack of connectivity. To investigate further and get a clearer picture of the routing configuration, I ran a second command:
 
 ```cmd
 route print
 ```
+<img width="334" height="186" alt="Route print " src="https://github.com/user-attachments/assets/c48ca07b-7f5b-41df-bb44-59fb4eae9531" />
 
-The output confirmed that no gateway was configured in the routing table. I manually added the gateway route by running the following command:
+
+This confirmed that there was no gateway configured in the routing table. With the root cause identified, I manually added the missing gateway route by running the following command:
 
 ```cmd
 route add 0.0.0.0 mask 0.0.0.0 172.16.0.1
 ```
+To verify that the route was successfully added, I ran `route print` once more and confirmed that the gateway was now present in the routing table. 
 
-To verify that the route was successfully added, I ran `route print` again. The route was now present in the routing table. I also verified the change visually in the network settings and tested internet connectivity by pinging `www.google.com`:
+<img width="328" height="212" alt="added default route mananually route priint" src="https://github.com/user-attachments/assets/7934b675-3b9e-4cd8-9c98-2dbef67ced53" />
+
+I also verified the change visually through the network settings. 
+
+<img width="178" height="129" alt="network established" src="https://github.com/user-attachments/assets/d7d7fbf1-3f60-425f-8e07-6172d6a89b4e" />
+
+To fully confirm that internet connectivity had been restored, I tested the connection by pinging www.google.com:
 
 ```cmd
 ping www.google.com
 ```
+<img width="254" height="125" alt="able to access the internet" src="https://github.com/user-attachments/assets/db5f837a-ac75-4c36-b3c6-36ff5a3e4cd9" />
 
-The ping was successful, confirming that internet connectivity had been restored.
+The ping returned successful replies, confirming that the issue had been fully resolved. The user confirmed that they were satisfied with the solution and were able to access the network again without any issues.
 
 ### Resolution
 
-The user confirmed that they were satisfied with the resolution and were able to access the network again. I navigated back to the open ticket, documented my process in the **Work Notes** section, filled out the resolution information, and closed the ticket.
+I navigated back to the open ticket, documented my troubleshooting process step by step in the "Work Notes" section, filled out the resolution information, and closed the ticket.
+
+<img width="1212" height="176" alt="work notes" src="https://github.com/user-attachments/assets/4f9424e6-2510-4a0d-92f6-a7adc167f459" />
+
+<img width="1250" height="209" alt="resolution information" src="https://github.com/user-attachments/assets/fa1a9f8c-f882-4154-be12-b70726be2504" />
+
+The ticket is now marked as resolved.
+
+<img width="1870" height="47" alt="resolved ticket" src="https://github.com/user-attachments/assets/e9116f14-b9af-4173-8dfc-7b14d60d5c58" />
+
+
+
